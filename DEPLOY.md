@@ -14,10 +14,24 @@ sudo systemctl enable --now nginx
 
 ## 2. Загрузите файлы
 
-На локальном компьютере (пример с `scp`; команду выполняйте только по своей команде):
+### Вариант A — клонировать репозиторий прямо на сервере (рекомендуется)
+
+Репозиторий публичный, логин не нужен:
 
 ```bash
-scp -r ./tracker1 user@YOUR_SERVER:/tmp/habit-tracker-upload
+sudo apt install -y git
+sudo git clone https://github.com/andrew11morozovtwo/habit_tracker.git /var/www/habit-tracker
+sudo chown -R www-data:www-data /var/www/habit-tracker
+sudo find /var/www/habit-tracker -type d -exec chmod 755 {} \;
+sudo find /var/www/habit-tracker -type f -exec chmod 644 {} \;
+```
+
+Служебный каталог `.git` не должен отдаваться браузеру — правило в конфиге nginx ниже это закрывает.
+
+### Вариант B — загрузить с локальной машины по scp
+
+```bash
+scp -r ./habit_tracker user@YOUR_SERVER:/tmp/habit-tracker-upload
 ```
 
 На сервере:
@@ -25,6 +39,7 @@ scp -r ./tracker1 user@YOUR_SERVER:/tmp/habit-tracker-upload
 ```bash
 sudo mkdir -p /var/www/habit-tracker
 sudo cp -r /tmp/habit-tracker-upload/. /var/www/habit-tracker/
+sudo rm -rf /var/www/habit-tracker/.git
 sudo chown -R www-data:www-data /var/www/habit-tracker
 sudo find /var/www/habit-tracker -type d -exec chmod 755 {} \;
 sudo find /var/www/habit-tracker -type f -exec chmod 644 {} \;
@@ -51,6 +66,11 @@ server {
     index index.html;
 
     charset utf-8;
+
+    # Не отдавать браузеру служебные файлы Git и скрытые файлы.
+    location ~ /\.(?!well-known) {
+        deny all;
+    }
 
     location / {
         try_files $uri $uri/ /index.html;
@@ -100,7 +120,14 @@ curl -s http://example.com/js/streaks.js | head -n 3
 
 ## 6. Обновление
 
-Повторите шаг 2 с новой папкой файлов и перезагрузите nginx при изменении конфига. Сборка не требуется. Если браузер показывает старый код, обновите его с Ctrl+F5 (в конфиге для HTML не задан долгий кеш).
+Если использовали вариант A (клон на сервере):
+
+```bash
+sudo git -C /var/www/habit-tracker pull --ff-only
+sudo systemctl reload nginx
+```
+
+Если использовали вариант B (scp), повторите шаг 2 с новой папкой файлов. Сборка не требуется. Если браузер показывает старый код, обновите его с Ctrl+F5 (в конфиге для HTML не задан долгий кеш).
 
 ## 7. Данные после деплоя
 
@@ -108,4 +135,4 @@ curl -s http://example.com/js/streaks.js | head -n 3
 
 ## Важно
 
-Этот документ — инструкция, не выполнение деплоя. Ничего не публиковалось и не отправлялось на сервер без вашей команды.
+Этот документ — инструкция, не выполнение деплоя. Код опубликован в GitHub-репозитории; на сервер ничего не отправлялось без вашей команды.
