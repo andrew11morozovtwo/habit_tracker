@@ -1,0 +1,9 @@
+{
+  "name": "habit-tracker-prototype",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Кликабельный адаптивный прототип трекера привычек без сборки и внешних зависимостей",
+  "scripts": {
+    "test": "node tests/streaks.test.js"
+  }
+}

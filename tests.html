@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Проверки логики серий — DataBot Solutions · Трекер привычек</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles/tokens.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-height: 100vh; background: var(--bg); color: var(--text);
+      font: 400 14px/22px var(--font-body); padding: 32px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 760px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .brand-mark { width: 40px; height: 40px; flex: none; }
+    .logo-bg { fill: var(--logo-bg); }
+    .logo-outline { fill: none; stroke: var(--logo-outline); stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+    .logo-dot { fill: var(--logo-dot); }
+    .brand-name { display: block; font: 700 15px/19px var(--font-head); }
+    .brand-sub { display: block; color: var(--text-muted); font-size: 11px; line-height: 16px; font-weight: 500; }
+    h1 { margin: 0 0 8px; font: 700 28px/36px var(--font-head); }
+    p { color: var(--text-muted); margin: 0 0 24px; }
+    a { color: var(--link); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 8px 20px; box-shadow: var(--shadow-sm); }
+    .row { display: flex; gap: 12px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--border); }
+    .row:last-child { border-bottom: 0; }
+    .badge { font-size: 12px; font-weight: 700; padding: 3px 9px; border-radius: 999px; flex: none; }
+    .ok { color: var(--cta); background: var(--cta-soft); }
+    .bad { color: var(--danger); background: var(--danger-soft); }
+    .name { flex: 1; min-width: 0; }
+    .detail { color: var(--text-muted); font-size: 13px; margin-top: 2px; overflow-wrap: anywhere; }
+    #summary { font-weight: 700; margin: 20px 0 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 64 64" width="40" height="40" aria-hidden="true" focusable="false">
+        <rect class="logo-bg" width="64" height="64" rx="14"/>
+        <path class="logo-outline" d="M19.2 15.4 V48.6 H29.4 C51 48.6 51 15.4 29.4 15.4 Z"/>
+        <circle class="logo-dot" cx="35.8" cy="32" r="4.8"/>
+      </svg>
+      <span><span class="brand-name">DataBot Solutions</span><span class="brand-sub">Трекер привычек</span></span>
+    </div>
+    <h1>Проверки логики серий</h1>
+    <p>Тот же набор запускается командой <code>node tests/streaks.test.js</code>. <a href="index.html">Вернуться в приложение</a></p>
+    <div id="summary">Загрузка…</div>
+    <div class="card" id="results"></div>
+  </div>
+  <script src="js/streaks.js"></script>
+  <script src="tests/streaks.test.js"></script>
+  <script>
+    (function () {
+      var results = window.StreakTests.run();
+      var failed = results.filter(function (r) { return !r.pass; }).length;
+      document.getElementById('summary').textContent =
+        (results.length - failed) + ' / ' + results.length + ' проверок пройдено';
+      document.getElementById('results').innerHTML = results.map(function (r) {
+        return '<div class="row"><span class="badge ' + (r.pass ? 'ok' : 'bad') + '">' +
+          (r.pass ? 'PASS' : 'FAIL') + '</span><div class="name">' + r.name +
+          (r.pass ? '' : '<div class="detail">получено ' + JSON.stringify(r.actual) +
+            ' · ожидалось ' + JSON.stringify(r.expected) + '</div>') + '</div></div>';
+      }).join('');
+    })();
+  </script>
+</body>
+</html>

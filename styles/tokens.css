@@ -1,0 +1,124 @@
+/* ============================================================
+   DataBot Solutions — фирменные токены
+   Единственный источник цветов, шрифтов и скруглений.
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  --bg: #EDF2F5;
+  --surface: #FFFFFF;
+  --text: #12324A;
+  --text-muted: #5A6B7B;
+  --primary: #12324A;
+  --cta: #1F7A63;
+  --cta-text: #FFFFFF;
+  --link: #326A9E;
+  --accent-soft: #9CC5B2;
+  --border: #D5DEE5;
+  --danger: #B3403D;
+  --radius: 14px;
+
+  --font-head: "Montserrat", "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+
+  /* Производные состояния — только из основных токенов. */
+  --surface-2: color-mix(in srgb, var(--text) 5%, var(--surface));
+  --surface-3: color-mix(in srgb, var(--text) 2%, var(--surface));
+  --primary-soft: color-mix(in srgb, var(--accent-soft) 34%, var(--surface));
+  --cta-hover: color-mix(in srgb, var(--cta) 86%, #000000);
+  --cta-soft: color-mix(in srgb, var(--cta) 12%, var(--surface));
+  --link-soft: color-mix(in srgb, var(--link) 12%, var(--surface));
+  --ok: var(--cta);
+  --ok-soft: var(--cta-soft);
+  --warn: var(--link);
+  --warn-soft: var(--link-soft);
+  --danger-soft: color-mix(in srgb, var(--danger) 11%, var(--surface));
+
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+  --sidebar-w: 258px;
+  --sidebar-collapsed-w: 78px;
+  --topbar-h: 72px;
+  --shadow: 0 12px 34px rgba(18, 50, 74, .08);
+  --shadow-sm: 0 4px 14px rgba(18, 50, 74, .06);
+  --scrim: rgba(13, 27, 38, .55);
+  --switch-knob: #FFFFFF;
+  --focus: var(--link);
+
+  /* Знак «D»: дневная версия. */
+  --logo-bg: #12324A;
+  --logo-outline: #FFFFFF;
+  --logo-dot: #3DD6A0;
+
+  /* Палитра привычек: дневные и ночные значения одной семьи. */
+  --habit-ink-day: #12324A;
+  --habit-ink-night: #E8EFF4;
+  --habit-pine-day: #1F7A63;
+  --habit-pine-night: #3DD6A0;
+  --habit-steel-day: #326A9E;
+  --habit-steel-night: #6DB3F2;
+  --habit-sage-day: #9CC5B2;
+  --habit-sage-night: #3DD6A0;
+  --habit-slate-day: #5A6B7B;
+  --habit-slate-night: #93A5B4;
+
+  --habit-ink: var(--habit-ink-day);
+  --habit-pine: var(--habit-pine-day);
+  --habit-steel: var(--habit-steel-day);
+  --habit-sage: var(--habit-sage-day);
+  --habit-slate: var(--habit-slate-day);
+
+  /* Тепловая карта: #EDF2F5 → #9CC5B2 → #1F7A63. */
+  --heat-0: #EDF2F5;
+  --heat-1: color-mix(in srgb, #9CC5B2 34%, #EDF2F5);
+  --heat-2: color-mix(in srgb, #9CC5B2 68%, #EDF2F5);
+  --heat-3: #9CC5B2;
+  --heat-4: #1F7A63;
+  --heat-miss: var(--border);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #0D1B26;
+  --surface: #15293A;
+  --text: #E8EFF4;
+  --text-muted: #93A5B4;
+  --primary: #E8EFF4;
+  --cta: #3DD6A0;
+  --cta-text: #0D1B26;
+  --link: #6DB3F2;
+  --accent-soft: #1F7A63;
+  --border: #274055;
+  --danger: #FF8A80;
+
+  --surface-2: color-mix(in srgb, var(--text) 8%, var(--surface));
+  --surface-3: color-mix(in srgb, var(--text) 4%, var(--surface));
+  --primary-soft: color-mix(in srgb, var(--accent-soft) 26%, var(--surface));
+  --cta-hover: color-mix(in srgb, var(--cta) 86%, #FFFFFF);
+  --cta-soft: color-mix(in srgb, var(--cta) 14%, var(--surface));
+  --link-soft: color-mix(in srgb, var(--link) 14%, var(--surface));
+  --danger-soft: color-mix(in srgb, var(--danger) 16%, var(--surface));
+
+  --shadow: 0 14px 38px rgba(0, 0, 0, .30);
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, .24);
+  --switch-knob: #E8EFF4;
+
+  --logo-bg: #15293A;
+  --logo-outline: #E8EFF4;
+  --logo-dot: #3DD6A0;
+
+  --habit-ink: var(--habit-ink-night);
+  --habit-pine: var(--habit-pine-night);
+  --habit-steel: var(--habit-steel-night);
+  --habit-sage: var(--habit-sage-night);
+  --habit-slate: var(--habit-slate-night);
+
+  /* Тепловая карта: #15293A → #1F7A63 → #3DD6A0. */
+  --heat-0: #15293A;
+  --heat-1: color-mix(in srgb, #1F7A63 34%, #15293A);
+  --heat-2: color-mix(in srgb, #1F7A63 68%, #15293A);
+  --heat-3: #1F7A63;
+  --heat-4: #3DD6A0;
+  --heat-miss: var(--border);
+}
